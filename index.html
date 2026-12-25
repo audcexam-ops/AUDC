@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Portal Hub</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+    .wrap { max-width: 720px; margin: 40px auto; padding: 20px; }
+    .grid { display: grid; gap: 14px; margin-top: 24px; }
+    a.card { display: block; padding: 18px 20px; border-radius: 12px; background: #1e293b; color: #fff; text-decoration: none; border: 1px solid #334155; }
+    a.card:hover { border-color: #38bdf8; }
+    .sub { color: #94a3b8; font-size: 14px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>College Portal Hub</h1>
+    <p class="sub">മൂന്ന് പോർട്ടലുകളും ഒരിടത്ത്</p>
+    <div class="grid">
+      <a class="card" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener">
+        <strong>1. Monthly Donation Tracker</strong>
+        <div class="sub">പേരന്റ്സിന് ഡൊണേഷൻ വിവരങ്ങൾ കാണാൻ</div>
+      </a>
+      <a class="card" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener">
+        <strong>2. Co-Curricular Marks</strong>
+        <div class="sub">മാർക്ക് രേഖപ്പെടുത്താൻ</div>
+      </a>
+      <a class="card" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener">
+        <strong>3. Exam Result Portal</strong>
+        <div class="sub">മാർക്ക് എൻട്രിയും റിസൾട്ട് പരിശോധനയും</div>
+      </a>
+    </div>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
