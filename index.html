@@ -5,107 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MIC AUDC</title>
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#101a4a">
+  <meta name="theme-color" content="#0f5b60">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Manrope, system-ui, sans-serif;
-      color: #fff;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background:
-        radial-gradient(90% 60% at 100% 0%, #4338ca 0%, transparent 65%),
-        radial-gradient(80% 55% at 0% 100%, #0e7490 0%, transparent 65%),
-        #101a4a;
-      background-attachment: fixed;
-    }
-    main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: calc(48px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
-    }
-    h1, h2, .splash p { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
-    h1 { font-size: clamp(44px, 13vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
-    .lead { margin-top: 10px; color: #c7d2fe; font-size: 17px; }
-    nav { display: grid; gap: 16px; margin-top: 36px; }
-    .tile {
-      display: flex; align-items: center; gap: 16px;
-      padding: 22px 20px; border-radius: 24px;
-      color: #101a4a; text-decoration: none;
-      box-shadow: 0 14px 30px -14px rgba(0,0,0,.6);
-      transition: transform .18s ease;
-    }
-    .tile:hover { transform: translateY(-3px); }
-    .tile:active { transform: scale(.97); }
-    .tile:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-    .donate { background: linear-gradient(135deg, #ffd166, #ffab5e); }
-    .marks  { background: linear-gradient(135deg, #7ef0c8, #4fd8e0); }
-    .result { background: linear-gradient(135deg, #d9c8ff, #a9b8ff); }
-    .icon {
-      flex: none; width: 56px; height: 56px; border-radius: 18px;
-      background: #101a4a; color: #fff;
-      display: grid; place-items: center;
-    }
-    .icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .text { flex: 1; }
-    h2 { font-size: 21px; font-weight: 800; line-height: 1.15; }
-    .text span { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; }
-    .chev { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-
-    .splash {
-      position: fixed; inset: 0; z-index: 10;
-      display: grid; place-content: center; text-align: center;
-      background: #101a4a;
-      animation: leave .5s ease 1.8s forwards;
-    }
-    .splash p { font-size: clamp(48px, 15vw, 88px); font-weight: 800; animation: rise .8s ease both; }
-    .splash span { display: block; margin-top: 8px; color: #c7d2fe; font-size: 18px; }
-    .bar { width: 120px; height: 5px; margin: 24px auto 0; border-radius: 9px; background: linear-gradient(90deg, #ffd166, #4fd8e0, #a9b8ff); transform-origin: left; animation: fill 1.6s ease both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-    @keyframes fill { from { transform: scaleX(0); } }
+    body { font-family: Manrope, system-ui, sans-serif; background: #f1f4f5; color: #17262b; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 2px solid #0f5b60; outline-offset: 2px; }
+    header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e2e8e9; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; font-weight: 800; font-size: 18px; color: #0f5b60; }
+    main { max-width: 560px; margin: 0 auto; padding: 20px 16px calc(100px + env(safe-area-inset-bottom)); }
+    .date { font-size: 13px; color: #66777c; min-height: 18px; }
+    h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { font-size: 16px; font-weight: 800; margin: 26px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .app, .list { background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(23,38,43,.07); }
+    .app { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 6px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.3; }
+    .icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #e3f0f0; color: #0f5b60; }
+    svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .list a { display: block; padding: 15px 16px; font-size: 14px; font-weight: 700; }
+    .list a + a { border-top: 1px solid #e9eeef; }
+    .list span { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #66777c; }
+    footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid #e2e8e9; padding-bottom: env(safe-area-inset-bottom); }
+    footer a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0; font-size: 11px; font-weight: 700; color: #66777c; }
+    footer a.on { color: #0f5b60; }
+    .splash { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; text-align: center; background: #0f5b60; color: #fff; animation: leave .4s ease 1.4s forwards; }
+    .splash p { font-size: 36px; font-weight: 800; }
+    .splash span { display: block; margin-top: 6px; opacity: .8; }
     @keyframes leave { to { opacity: 0; visibility: hidden; } }
-    @media (prefers-reduced-motion: reduce) {
-      .splash { display: none; }
-      .tile { transition: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
   </style>
 </head>
 <body>
-  <div class="splash" aria-hidden="true">
-    <p>Welcome</p>
-    <span>MIC AUDC</span>
-    <div class="bar"></div>
-  </div>
+  <div class="splash" aria-hidden="true"><div><p>Welcome</p><span>MIC AUDC</span></div></div>
 
+  <header>MIC AUDC</header>
   <main>
-    <h1>MIC AUDC</h1>
-    <p class="lead">Choose a portal to continue</p>
+    <p class="date" id="date"></p>
+    <h1 id="greet">Welcome</h1>
 
-    <nav>
-      <a class="tile donate" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg></div>
-        <div class="text"><h2>Donation Tracker</h2><span>View monthly donations</span></div>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-
-      <a class="tile marks" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg></div>
-        <div class="text"><h2>Co-Curricular Marks</h2><span>Record activity marks</span></div>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-
-      <a class="tile result" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></div>
-        <div class="text"><h2>Exam Results</h2><span>Enter marks and check results</span></div>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
+    <h2>Portals</h2>
+    <nav class="grid">
+      <a class="app" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg></div>Donations</a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg></div>CCE Marks</a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></div>Results</a>
     </nav>
+
+    <h2>About each portal</h2>
+    <div class="list">
+      <a href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener">Donation Tracker<span>View monthly donations</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener">Co-Curricular Marks<span>Record activity marks</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener">Exam Results<span>Enter marks and check results</span></a>
+    </div>
   </main>
 
+  <footer>
+    <a class="on" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+    <a href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg>Donations</a>
+    <a href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg>CCE Marks</a>
+    <a href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>Results</a>
+  </footer>
+
   <script>
+    const now = new Date(), h = now.getHours();
+    document.getElementById("date").textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+    document.getElementById("greet").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
