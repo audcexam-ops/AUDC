@@ -138,6 +138,20 @@
       });
     }
 
+    function applyPortalTokens(token) {
+      if (!token) return;
+      document.querySelectorAll("[data-portal]").forEach(el => {
+        const base = el.getAttribute("href").split("?")[0];
+        el.setAttribute("href", `${base}?gw_token=${encodeURIComponent(token)}`);
+      });
+    }
+
+    function clearPortalTokens() {
+      document.querySelectorAll("[data-portal]").forEach(el => {
+        el.setAttribute("href", el.getAttribute("href").split("?")[0]);
+      });
+    }
+
     function showHub(session, config, bundle) {
       document.getElementById("loginCard").style.display = "none";
       document.getElementById("hubContent").style.display = "block";
@@ -149,6 +163,7 @@
       document.getElementById("greet").textContent = `${baseGreet}, ${session.uid}`;
 
       if (config && config.urls) applyUrls(config.urls);
+      applyPortalTokens(session.token);
 
       const bundleEl = document.getElementById("studentBundle");
       if (session.role === "student" && bundle && bundle.data) {
@@ -161,6 +176,7 @@
 
     function clearSession() {
       localStorage.removeItem(SESSION_KEY);
+      clearPortalTokens();
       document.getElementById("hubContent").style.display = "none";
       document.getElementById("logoutBtn").style.display = "none";
       document.getElementById("roleBadge").style.display = "none";
