@@ -13,26 +13,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Manrope, system-ui, sans-serif; background: #f1f4f5; color: #17262b; }
     a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #0f5b60; outline-offset: 2px; }
-    header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #e2e8e9; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; font-weight: 800; font-size: 18px; color: #0f5b60; }
-    .hdr-right { display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 11px; font-weight: 800; background: #e3f0f0; color: #0f5b60; padding: 4px 8px; border-radius: 999px; text-transform: uppercase; }
-    .logout-btn { background: #eef2f3; color: #17262b; border: 0; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: none; }
+    a:focus-visible { outline: 2px solid #0f5b60; outline-offset: 2px; }
+    header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e2e8e9; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; font-weight: 800; font-size: 18px; color: #0f5b60; }
     main { max-width: 560px; margin: 0 auto; padding: 20px 16px calc(100px + env(safe-area-inset-bottom)); }
     .date { font-size: 13px; color: #66777c; min-height: 18px; }
     h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
     h2 { font-size: 16px; font-weight: 800; margin: 26px 0 10px; }
-    .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(23,38,43,.07); margin-top: 16px; }
-    .card h2 { margin: 0 0 6px; font-size: 18px; }
-    .card p.sub { font-size: 13px; color: #66777c; margin-bottom: 14px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #33484e; margin-top: 12px; }
-    input, select { width: 100%; margin-top: 6px; padding: 11px 12px; border-radius: 10px; border: 1px solid #cbd5d8; font-family: inherit; font-size: 14px; background: #fff; color: #17262b; }
-    .btn { width: 100%; margin-top: 16px; padding: 12px 14px; border: 0; border-radius: 12px; background: #0f5b60; color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .btn:disabled { opacity: .65; cursor: not-allowed; }
-    .err { margin-top: 10px; font-size: 13px; font-weight: 700; color: #b91c1c; min-height: 18px; }
-    .bundle { margin-top: 14px; background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(23,38,43,.07); font-size: 13px; display: none; }
-    .bundle strong { display: block; margin-bottom: 6px; color: #0f5b60; }
-    .bundle pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f4f7f8; padding: 10px; border-radius: 10px; overflow: auto; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .app, .list { background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(23,38,43,.07); }
     .app { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 6px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.3; }
@@ -54,191 +40,37 @@
 <body>
   <div class="splash" aria-hidden="true"><div><p>Welcome</p><span>MIC AUDC</span></div></div>
 
-  <header>
-    <span>MIC AUDC</span>
-    <div class="hdr-right">
-      <span class="badge" id="roleBadge" style="display:none;"></span>
-      <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
-    </div>
-  </header>
-
+  <header>MIC AUDC</header>
   <main>
     <p class="date" id="date"></p>
     <h1 id="greet">Welcome</h1>
 
-    <section class="card" id="loginCard">
-      <h2>Unified Login</h2>
-      <p class="sub">Sign in once to access Donations, Co-Curricular, and Exam Results.</p>
-      <label for="role">Role</label>
-      <select id="role">
-        <option value="student">Student / Parent</option>
-        <option value="staff">Staff / Teacher</option>
-        <option value="admin">Admin</option>
-      </select>
-      <label for="uid">UID / Admission / Register No</label>
-      <input id="uid" type="text" autocomplete="username" placeholder="e.g. SA01 or admin">
-      <label for="password">Password / PIN</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="Enter PIN or password">
-      <button class="btn" id="loginBtn" type="button">Login</button>
-      <div class="err" id="errMsg" role="alert"></div>
-    </section>
+    <h2>Portals</h2>
+    <nav class="grid">
+      <a class="app" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg></div>Donations</a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg></div>Co-Curricular</a>
+      <a class="app" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></div>Results</a>
+    </nav>
 
-    <div id="hubContent" style="display:none;">
-      <h2>Portals</h2>
-      <nav class="grid">
-        <a class="app" data-portal="donation" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg></div>Donations</a>
-        <a class="app" data-portal="cocurricular" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg></div>Co-Curricular</a>
-        <a class="app" data-portal="result" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></div>Results</a>
-      </nav>
-
-      <div class="bundle" id="studentBundle">
-        <strong>Linked Student IDs</strong>
-        <pre id="bundleJson"></pre>
-      </div>
-
-      <h2>About each portal</h2>
-      <div class="list">
-        <a data-portal="donation" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener">Donation Tracker<span>View monthly donations</span></a>
-        <a data-portal="cocurricular" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener">Co-Curricular Marks<span>Record activity marks</span></a>
-        <a data-portal="result" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener">Exam Results<span>Enter marks and check results</span></a>
-      </div>
+    <h2>About each portal</h2>
+    <div class="list">
+      <a href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener">Donation Tracker<span>View monthly donations</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener">Co-Curricular Marks<span>Record activity marks</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener">Exam Results<span>Enter marks and check results</span></a>
     </div>
   </main>
 
   <footer>
     <a class="on" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
-    <a data-portal="donation" href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg>Donations</a>
-    <a data-portal="cocurricular" href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg>Co-Curricular</a>
-    <a data-portal="result" href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>Results</a>
+    <a href="https://script.google.com/macros/s/AKfycbzpRADmSrr7rexlYZuet3-FyGMjbke6EDgOpRpltWR7ZEXwGspAmmkTkjg1g6HocBuIiQ/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20z"/></svg>Donations</a>
+    <a href="https://script.google.com/macros/s/AKfycbwTE4ZJdZCtKGFcDKe32coJuQaBSZrFHkemFJY6SdRXapSQ8xE1ZaSjfJyrIasSyL-J/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6-4.5-4.2 6.1-.8z"/></svg>Co-Curricular</a>
+    <a href="https://script.google.com/macros/s/AKfycbzqXYflRHf8LOruN26Rv0mv2Lr093J2700-JXMWxG1ZSqqSV4E-rVuM4KWWiq_-LU0ywQ/exec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>Results</a>
   </footer>
 
   <script>
-    const GATEWAY_EXEC_URL = "https://script.google.com/macros/s/AKfycbxuqH0gxkFShsI2K_KFmlJ_T3VCxVIjagSeHbKE3wOjCRsrL99uT1LZ2_v6Xt3hJHkz/exec";
-    const SESSION_KEY = "audc_gateway_session_v1";
-
     const now = new Date(), h = now.getHours();
     document.getElementById("date").textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
-    const baseGreet = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-    document.getElementById("greet").textContent = baseGreet;
-
-    async function callGateway(payload) {
-      const res = await fetch(GATEWAY_EXEC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
-    }
-
-    function applyUrls(urls) {
-      if (!urls) return;
-      document.querySelectorAll("[data-portal]").forEach(el => {
-        const key = el.getAttribute("data-portal");
-        if (urls[key]) el.setAttribute("href", urls[key]);
-      });
-    }
-
-    function applyPortalTokens(token) {
-      if (!token) return;
-      document.querySelectorAll("[data-portal]").forEach(el => {
-        const base = el.getAttribute("href").split("?")[0];
-        el.setAttribute("href", `${base}?gw_token=${encodeURIComponent(token)}`);
-      });
-    }
-
-    function clearPortalTokens() {
-      document.querySelectorAll("[data-portal]").forEach(el => {
-        el.setAttribute("href", el.getAttribute("href").split("?")[0]);
-      });
-    }
-
-    function showHub(session, config, bundle) {
-      document.getElementById("loginCard").style.display = "none";
-      document.getElementById("hubContent").style.display = "block";
-      document.getElementById("logoutBtn").style.display = "inline-block";
-
-      const badge = document.getElementById("roleBadge");
-      badge.textContent = `${session.role} · ${session.uid}`;
-      badge.style.display = "inline-block";
-      document.getElementById("greet").textContent = `${baseGreet}, ${session.uid}`;
-
-      if (config && config.urls) applyUrls(config.urls);
-      applyPortalTokens(session.token);
-
-      const bundleEl = document.getElementById("studentBundle");
-      if (session.role === "student" && bundle && bundle.data) {
-        bundleEl.style.display = "block";
-        document.getElementById("bundleJson").textContent = JSON.stringify(bundle.data, null, 2);
-      } else {
-        bundleEl.style.display = "none";
-      }
-    }
-
-    function clearSession() {
-      localStorage.removeItem(SESSION_KEY);
-      clearPortalTokens();
-      document.getElementById("hubContent").style.display = "none";
-      document.getElementById("logoutBtn").style.display = "none";
-      document.getElementById("roleBadge").style.display = "none";
-      document.getElementById("loginCard").style.display = "block";
-      document.getElementById("greet").textContent = baseGreet;
-    }
-
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("loginBtn");
-      const errEl = document.getElementById("errMsg");
-      errEl.textContent = "";
-      const role = document.getElementById("role").value;
-      const uid = document.getElementById("uid").value.trim();
-      const password = document.getElementById("password").value;
-
-      if (!uid || !password) {
-        errEl.textContent = "UID and Password/PIN are required.";
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-      try {
-        const loginRes = await callGateway({ action: "login", role, uid, password });
-        if (!loginRes.ok || !loginRes.session) throw new Error(loginRes.error || "Login failed.");
-        const session = loginRes.session;
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-
-        const cfg = await callGateway({ action: "portalConfig", token: session.token });
-        let bundle = null;
-        if (session.role === "student") {
-          bundle = await callGateway({ action: "studentBundle", token: session.token });
-        }
-        showHub(session, cfg, bundle);
-      } catch (err) {
-        errEl.textContent = err.message || "Could not connect to Gateway.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Login";
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", clearSession);
-
-    (async () => {
-      const raw = localStorage.getItem(SESSION_KEY);
-      if (!raw) return;
-      try {
-        const session = JSON.parse(raw);
-        if (!session || !session.token) return;
-        const cfg = await callGateway({ action: "portalConfig", token: session.token });
-        if (!cfg.ok) throw new Error("Expired");
-        let bundle = null;
-        if (session.role === "student") {
-          bundle = await callGateway({ action: "studentBundle", token: session.token });
-        }
-        showHub(session, cfg, bundle);
-      } catch (_) {
-        clearSession();
-      }
-    })();
-
+    document.getElementById("greet").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
